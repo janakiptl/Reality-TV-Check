@@ -3,15 +3,9 @@ import pandas as pd
 
 connection = sqlite3.connect("database/realitycheck.db")
 cursor = connection.cursor()
+cursor.execute("""DELETE FROM issue_log WHERE description LIKE 'Simulated test:%';""")
 
-# Remove previous simulated issues so rerunning
-# this demonstration doesn't create duplicate log entries.
-cursor.execute("""
-DELETE FROM issue_log
-WHERE description LIKE 'Simulated test:%';
-""")
-
-# ISSUE 1: Missing required first name
+# ISSUE 1
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -32,7 +26,7 @@ FROM test_contestants
 WHERE first IS NULL;
 """)
 
-# ISSUE 2: Duplicate contestant
+# ISSUE 2
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -54,7 +48,7 @@ GROUP BY first, last, season_code
 HAVING COUNT(*) > 1;
 """)
 
-# ISSUE 3: Invalid final placement
+# ISSUE 3
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -76,7 +70,7 @@ WHERE final_placement < 1
    OR final_placement > total_houseguests;
 """)
 
-# ISSUE 4: Negative win count
+# ISSUE 4
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -99,10 +93,8 @@ WHERE total_wins < 0;
 
 connection.commit()
 
-# Display issue log
-print("\nREALITYCHECK - ISSUE LOG")
-print("------------------------")
-
+# issue log
+print("\nISSUE LOG")
 issues = pd.read_sql_query("""
 SELECT
     issue_id,
@@ -118,8 +110,6 @@ print(issues.to_string(index=False))
 
 # Display issue summary
 print("\nISSUE SUMMARY")
-print("-------------")
-
 summary = pd.read_sql_query("""
 SELECT
     severity,
@@ -127,9 +117,7 @@ SELECT
 FROM issue_log
 GROUP BY severity;
 """, connection)
-
 print(summary.to_string(index=False))
-
 print("\nIssue tracking completed.")
 
 connection.close()

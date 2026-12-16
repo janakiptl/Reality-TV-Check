@@ -12,7 +12,7 @@ SELECT *
 FROM raw_contestants;
 """)
 
-# ERROR 1: Missing first name
+# ERROR 1
 cursor.execute("""
 UPDATE test_contestants
 SET first = NULL
@@ -24,7 +24,7 @@ WHERE rowid = (
 );
 """)
 
-# ERROR 2: Invalid final placement
+# ERROR 2
 cursor.execute("""
 UPDATE test_contestants
 SET final_placement = total_houseguests + 5
@@ -36,7 +36,7 @@ WHERE rowid = (
 );
 """)
 
-# ERROR 3: Negative win count
+# ERROR 3
 cursor.execute("""
 UPDATE test_contestants
 SET total_wins = -1
@@ -48,7 +48,7 @@ WHERE rowid = (
 );
 """)
 
-# ERROR 4: Duplicate contestant
+# ERROR 4
 cursor.execute("""
 INSERT INTO test_contestants
 SELECT *
@@ -70,7 +70,6 @@ FROM test_contestants;
 """).fetchone()
 
 print("SIMULATED ERRORS CREATED")
-print("------------------------")
 print("Testing records:", result[0])
 print("Four simulated data-quality issues introduced.")
 
