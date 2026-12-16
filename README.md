@@ -1,3 +1,4 @@
+
 # RealityCheck — Data Quality Monitoring System
 
 ## Project Overview
@@ -78,4 +79,8 @@ The validation rules are then executed against the testing table to verify that 
 The original dataset remains unchanged throughout testing.
 
 ## Business Applications
+
+=======
+# Reality-TV-Check
+A Python and SQL data quality monitoring system
 
