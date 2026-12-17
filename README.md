@@ -4,7 +4,7 @@
 
 RealityCheck is a project  of a data quality monitoring system built to apply and strengthen my Python and SQL skills in a manner that combines my interest in Reality TV competition shows.
 
-Using a Big Brother contestant dataset, RealityCheck currently focuses on detecting four common types of data errors found in reaility tv data sets and displaying the results through an interactive dashboard While this project is ongoing the current version establishes the foundational structure and functionality.
+Using a Big Brother contestant dataset, RealityCheck currently focuses on detecting four common types of data errors found in reaility tv data sets and displaying the results through an interactive dashboard. While this project is ongoing the current version establishes the foundational structure and functionality.
 
 ## Current Features
 
