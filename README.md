@@ -99,4 +99,4 @@ RealityCheck is currently still a work in progress. Moving forward I am working 
 - Introduce more flexible data exploration and validation capabilities.
 - Enhance dashboard functionality and analytical reporting.
 
-Note: AI tools (ChatGPT) were used as a supplementary resource for troubleshooting, debugging, and guidance throughout development.
+*AI tools were used as a supplementary resource for troubleshooting, debugging, and guidance throughout development.*
