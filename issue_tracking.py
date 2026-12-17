@@ -3,7 +3,10 @@ import pandas as pd
 
 connection = sqlite3.connect("database/realitycheck.db")
 cursor = connection.cursor()
-cursor.execute("""DELETE FROM issue_log WHERE description LIKE 'Simulated test:%';""")
+
+# Clear previous validation results
+cursor.execute("DELETE FROM issue_log;")
+
 
 # ISSUE 1
 cursor.execute("""
@@ -18,15 +21,21 @@ INSERT INTO issue_log (
 SELECT
     CAST("index" AS TEXT),
     season_code,
-    'first',
+    CASE
+        WHEN first IS NULL THEN 'first'
+        WHEN last IS NULL THEN 'last'
+        WHEN season_code IS NULL THEN 'season_code'
+    END,
     'Missing Value',
     'High',
-    'Simulated test: Contestant first name is missing.'
+    'Required contestant information is missing.'
 FROM test_contestants
-WHERE first IS NULL;
+WHERE first IS NULL
+   OR last IS NULL
+   OR season_code IS NULL;
 """)
 
-# ISSUE 2
+# ISSUE 2: DUPLICATE RECORDS
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -42,13 +51,13 @@ SELECT
     'first, last, season_code',
     'Duplicate Record',
     'Medium',
-    'Simulated test: Duplicate contestant record detected.'
+    'Duplicate contestant record detected.'
 FROM test_contestants
 GROUP BY first, last, season_code
 HAVING COUNT(*) > 1;
 """)
 
-# ISSUE 3
+# ISSUE 3: INVALID PLACEMENTS
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -64,13 +73,13 @@ SELECT
     'final_placement',
     'Invalid Placement',
     'High',
-    'Simulated test: Final placement exceeds season contestant count.'
+    'Final placement is outside the valid range.'
 FROM test_contestants
 WHERE final_placement < 1
    OR final_placement > total_houseguests;
 """)
 
-# ISSUE 4
+# ISSUE 4: NEGATIVE WIN COUNTS
 cursor.execute("""
 INSERT INTO issue_log (
     contestant_id,
@@ -86,14 +95,15 @@ SELECT
     'total_wins',
     'Invalid Value',
     'Medium',
-    'Simulated test: Total wins cannot be negative.'
+    'Total wins cannot be negative.'
 FROM test_contestants
 WHERE total_wins < 0;
 """)
 
 connection.commit()
 
-# issue log
+
+# ISSUE LOG
 print("\nISSUE LOG")
 issues = pd.read_sql_query("""
 SELECT
@@ -105,10 +115,9 @@ SELECT
 FROM issue_log
 ORDER BY issue_id;
 """, connection)
-
 print(issues.to_string(index=False))
 
-# Display issue summary
+# ISSUE SUMMARY
 print("\nISSUE SUMMARY")
 summary = pd.read_sql_query("""
 SELECT

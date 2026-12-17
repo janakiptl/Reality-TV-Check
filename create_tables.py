@@ -1,4 +1,3 @@
-
 import sqlite3
 
 # Connect to existing database

@@ -1,33 +1,40 @@
-
-# RealityCheck — Data Quality Monitoring System
+# RealityCheck – Data Quality Monitoring
 
 ## Project Overview
 
-RealityCheck is a Python and SQL-based data quality monitoring system designed to identify, validate, and track inconsistencies within structured datasets.
+RealityCheck is a project  of a data quality monitoring system built to apply and strengthen my Python and SQL skills in a manner that combines my interest in Reality TV competition shows.
 
-Using a dataset of 370 Big Brother contestant records across 26 seasons, the project demonstrates how SQL validation rules and issue tracking can be used to improve data integrity.
+Using a Big Brother contestant dataset, RealityCheck currently focuses on detecting four common types of data errors found in reaility tv data sets and displaying the results through an interactive dashboard While this project is ongoing the current version establishes the foundational structure and functionality.
 
-## Objectives
+## Current Features
 
-- Assess the completeness and consistency of structured data.
-- Identify missing values and duplicate records.
-- Detect invalid or inconsistent records using SQL.
-- Automatically document identified issues in a centralized issue log.
+**1. Data Management**
+- Load and store datasets using Python and SQLite.
+- Organize data into a structured database environment.
 
-## Technologies
+**2. Data Validation**
 
-| Python | Data processing and validation |
-| Pandas | Data ingestion and profiling |
-| SQL | Data querying and validation |
+Currently implements four SQL-based validation checks:
 
-## Dataset
+- Missing required fields
+- Duplicate contestant records
+- Invalid final placements
+- Negative win counts
 
-The project uses a dataset containing:
+**3. Issue Tracking**
+- Record detected errors in a dedicated SQLite issue log.
+- Categorize issues by type and severity.
 
-- 370 contestant records
-- 49 attributes
+**4. Dashboard**
 
-A separate testing table is used to introduce simulated errors without modifying the original records.
+Built with Streamlit and Plotly to display:
+
+- Total records checked
+- Total issues detected
+- High and medium severity issue counts
+- Issues by category
+- Issues by severity
+- Recent detected issues
 
 ## Project Structure
 
@@ -35,52 +42,59 @@ A separate testing table is used to introduce simulated errors without modifying
 RealityCheck/
 │
 ├── data/
-│   └── raw/
-│       └── big_brother_data.csv
+│   ├── raw/
+│   └── Testing/
 │
 ├── database/
 │   └── realitycheck.db
 │
+├── dashboard/
+│   └── app.py
+│
 ├── main.py
 ├── create_tables.py
-├── inspect_data.py
 ├── validation.py
-├── simulate_errors.py
 ├── issue_tracking.py
+├── run.py
+├── requirements.txt
 └── README.md
 ```
+## How to Run RealityCheck
 
-## Data Quality Rules
+Follow these steps to run RealityCheck locally.
 
-The system implements four validation checks:
+**1. Clone the repository**
 
-| Missing Required Fields | Identifies records missing essential contestant information. |
-| Duplicate Detection | Identifies duplicate contestant records within the same season. |
-| Placement Validation | Flags placements outside the valid range for a season. |
-| Win Count Validation | Identifies negative competition win counts. |
+```bash
+git clone https://github.com/janakiptl/Reality-TV-Check.git
+cd Reality-TV-Check
+```
 
-## Issue Tracking
+**2. Create and activate a virtual environment (recommended)**
 
-Detected issues are automatically recorded in an SQLite `issue_log` table.
+On macOS/Linux:
 
-## Testing Approach
+```bash
+source .venv/bin/activate
+```
 
-To evaluate the validation system, a separate testing table is created from the original dataset.
+**3. Install dependencies**
 
-Controlled errors are introduced to simulate:
+```bash
+pip install -r requirements.txt
+```
 
-1. Missing contestant information.
-2. Duplicate contestant records.
-3. Invalid final placements.
-4. Negative win counts.
+**4. Run RealityCheck**
 
-The validation rules are then executed against the testing table to verify that these inconsistencies are detected and documented.
+```bash
+python run.py
+```
+Once launched, Streamlit will provide a local URL (typically `http://localhost:8501`) where the RealityCheck dashboard can be viewed in your browser.
 
-The original dataset remains unchanged throughout testing.
+## What's Next?
 
-## Business Applications
+RealityCheck is currently still a work in progress. Moving forward I am working to:
 
-=======
-# Reality-TV-Check
-A Python and SQL data quality monitoring system
-
+- Expand validation rules to detect additional types of data quality issues.
+- Introduce more flexible data exploration and validation capabilities.
+- Enhance dashboard functionality and analytical reporting.
